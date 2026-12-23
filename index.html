@@ -1209,7 +1209,8 @@
             document.getElementById("loading").classList.remove("hidden");
             return;
           }
-          const featured = list.find((release) => release.slug === "dj-loyalty-da-goat-love-pain-loyalty-ep") || list.find((release) => release.id === j.featured?.id) || list[0];
+          const requestedSlug = previewOnly ? null : params.get("release");
+          const featured = (requestedSlug ? list.find((release) => release.slug === requestedSlug) : null) || list.find((release) => release.slug === "dj-loyalty-da-goat-love-pain-loyalty-ep") || list.find((release) => release.id === j.featured?.id) || list[0];
           const releases = [
             featured,
             ...list.filter((release) => release.id !== featured.id),
